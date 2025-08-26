@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飞机号接码零售平台</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --dark-color: #1a1a2e;
+            --darker-color: #0d0d1a;
+            --light-color: #e6e6ff;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker-color), var(--dark-color));
+            color: var(--light-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: rgba(26, 26, 46, 0.8);
+            color: white;
+            padding: 20px 0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+            font-size: 32px;
+            color: var(--primary-color);
+        }
+        
+        .search-bar {
+            display: flex;
+            width: 50%;
+        }
+        
+        .search-bar input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .search-bar input::placeholder {
+            color: #aaa;
+        }
+        
+        .search-bar button {
+            padding: 12px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-bar button:hover {
+            background-color: #2980b9;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 20px;
+        }
+        
+        .categories {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            height: fit-content;
+        }
+        
+        .categories h2 {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        .categories ul {
+            list-style: none;
+        }
+        
+        .categories li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .categories li i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+        
+        .categories li:hover {
+            color: var(--primary-color);
+        }
+        
+        .categories li.active {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-header {
+            padding: 15px;
+            background: rgba(52, 152, 219, 0.2);
+            color: white;
+        }
+        
+        .product-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .product-desc {
+            margin-bottom: 15px;
+            color: #ccc;
+            font-size: 14px;
+            flex-grow: 1;
+        }
+        
+        .product-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin: 10px 0;
+        }
+        
+        .product-price span {
+            font-size: 16px;
+            color: #aaa;
+            font-weight: normal;
+        }
+        
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin: 15px 0;
+        }
+        
+        .quantity-selector button {
+            width: 30px;
+            height: 30px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .quantity-selector input {
+            width: 50px;
+            height: 30px;
+            text-align: center;
+            margin: 0 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .buy-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 15px;
+        }
+        
+        .buy-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, var(--dark-color), var(--darker-color));
+            width: 90%;
+            max-width: 500px;
+            border-radius: 10px;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #aaa;
+        }
+        
+        .usdt-address {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            font-family: monospace;
+            word-break: break-all;
+            font-weight: bold;
+            color: var(--secondary-color);
+            border: 1px dashed var(--primary-color);
+        }
+        
+        .email-input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        
+        .email-input::placeholder {
+            color: #aaa;
+        }
+        
+        .confirm-payment {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .confirm-payment:hover {
+            background-color: #2980b9;
+        }
+        
+        .notice {
+            background-color: rgba(243, 156, 18, 0.2);
+            border-left: 4px solid var(--warning-color);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #777;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .search-bar {
+                width: 100%;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fab fa-telegram-plane"></i>
+                    <span>飞机号接码零售平台</span>
+                </div>
+                <div class="search-bar">
+                    <input type="text" id="search-input" placeholder="搜索产品...">
+                    <button id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="main-content">
+            <div class="categories">
+                <h2>产品分类</h2>
+                <ul>
+                    <li class="active"><i class="fas fa-list"></i>所有产品</li>
+                    <li><i class="fas fa-mobile-alt"></i>飞机号</li>
+                    <li><i class="fas fa-crown"></i>会员服务</li>
+                </ul>
+            </div>
+
+            <div class="products" id="products-container">
+                <!-- 产品将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <div class="payment-modal" id="payment-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> 确认订单</h2>
+            <div id="order-details">
+                <!-- 订单详情将通过JavaScript动态生成 -->
+            </div>
+            <p>请向以下USDT地址付款：</p>
+            <div class="usdt-address">TLpHBaWkHjQfGGX8Tp5bEnTSiD6YR6jRup</div>
+            <p>支付方式: <strong>仅支持USDT (TRC20)</strong></p>
+            <p>付款后请填写您的邮箱，系统将自动发货：</p>
+            <input type="email" class="email-input" id="email-input" placeholder="请输入您的邮箱">
+            <div class="notice">
+                <p><i class="fas fa-info-circle"></i> 我们会在确认收到付款后自动发送账号信息到您的邮箱，通常需要1-5分钟。</p>
+            </div>
+            <button class="confirm-payment" id="confirm-payment"><i class="fas fa-check-circle"></i> 我已付款，确认发货</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2023 飞机号接码零售平台 - 专业提供高质量飞机号服务</p>
+            <p>支付方式：仅支持USDT (TRC20) | 发货方式：自动发货 | 售后政策：包首登</p>
+        </div>
+    </footer>
+
+    <script>
+        // 产品数据
+        const products = [
+            { 
+                id: 1, 
+                name: "tdata电脑直登号", 
+                category: "飞机号", 
+                price: 10, 
+                usdPrice: 1.5, 
+                desc: "电脑直登号，50个起售",
+                minQuantity: 50
+            },
+            { 
+                id: 2, 
+                name: "精养7-15天号", 
+                category: "飞机号", 
+                price: 15, 
+                usdPrice: 2, 
+                desc: "精养7-15天号，质量可靠",
+                minQuantity: 1
+            },
+            { 
+                id: 3, 
+                name: "精养一个月号", 
+                category: "飞机号", 
+                price: 20, 
+                usdPrice: 3, 
+                desc: "精养一个月号，稳定性好",
+                minQuantity: 1
+            },
+            { 
+                id: 4, 
+                name: "精养三个月号", 
+                category: "飞机号", 
+                price: 30, 
+                usdPrice: 4, 
+                desc: "精养三个月号，耐用性高",
+                minQuantity: 1
+            },
+            { 
+                id: 5, 
+                name: "精养半年号", 
+                category: "飞机号", 
+                price: 35, 
+                usdPrice: 5, 
+                desc: "精养半年号，高存活率",
+                minQuantity: 1
+            },
+            { 
+                id: 6, 
+                name: "精养一年老号", 
+                category: "飞机号", 
+                price: 70, 
+                usdPrice: 10, 
+                desc: "精养一年老号，非常耐用",
+                minQuantity: 1
+            },
+            { 
+                id: 7, 
+                name: "精养两年老号", 
+                category: "飞机号", 
+                price: 100, 
+                usdPrice: 14, 
+                desc: "精养两年老号，最高品质",
+                minQuantity: 1
+            },
+            { 
+                id: 8, 
+                name: "一个月会员", 
+                category: "会员服务", 
+                price: 58, 
+                usdPrice: 8, 
+                desc: "需要登录账号开通",
+                minQuantity: 1
+            },
+            { 
+                id: 9, 
+                name: "三个月会员", 
+                category: "会员服务", 
+                price: 118, 
+                usdPrice: 16, 
+                desc: "直接拿用户名可开",
+                minQuantity: 1
+            },
+            { 
+                id: 10, 
+                name: "六个月会员", 
+                category: "会员服务", 
+                price: 188, 
+                usdPrice: 26, 
+                desc: "直接拿用户名可开",
+                minQuantity: 1
+            },
+            { 
+                id: 11, 
+                name: "十二个月会员", 
+                category: "会员服务", 
+                price: 273, 
+                usdPrice: 38, 
+                desc: "直接拿用户名可开",
+                minQuantity: 1
+            }
+        ];
+
+        // 当前选中的产品和数量
+        let currentProduct = null;
+        let currentQuantity = 1;
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts(products);
+            
+            // 搜索功能
+            document.getElementById('search-btn').addEventListener('click', searchProducts);
+            document.getElementById('search-input').addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    searchProducts();
+                }
+            });
+            
+            // 模态框关闭
+            document.getElementById('close-modal').addEventListener('click', function() {
+                document.getElementById('payment-modal').style.display = 'none';
+            });
+            
+            // 确认付款
+            document.getElementById('confirm-payment').addEventListener('click', function() {
+                const email = document.getElementById('email-input').value;
+                if (validateEmail(email)) {
+                    alert('付款已确认！账号信息将发送到您的邮箱：' + email);
+                    document.getElementById('payment-modal').style.display = 'none';
+                    document.getElementById('email-input').value = '';
+                } else {
+                    alert('请输入有效的邮箱地址！');
+                }
+            });
+            
+            // 分类点击事件
+            const categoryItems = document.querySelectorAll('.categories li');
+            categoryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    categoryItems.forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const categoryText = this.textContent.trim();
+                    let category = "";
+                    
+                    if (categoryText === "所有产品") {
+                        renderProducts(products);
+                        return;
+                    } else if (categoryText === "飞机号") {
+                        category = "飞机号";
+                    } else if (categoryText === "会员服务") {
+                        category = "会员服务";
+                    }
+                    
+                    const filteredProducts = products.filter(p => p.category === category);
+                    renderProducts(filteredProducts);
+                });
+            });
+        });
+
+        // 渲染产品列表
+        function renderProducts(productsArray) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+            
+            if (productsArray.length === 0) {
+                container.innerHTML = '<div class="no-products">没有找到相关产品</div>';
+                return;
+            }
+            
+            productsArray.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                productCard.innerHTML = `
+                    <div class="product-header">
+                        <h3>${product.name}</h3>
+                    </div>
+                    <div class="product-body">
+                        <p class="product-desc">${product.desc}</p>
+                        <div class="product-price">${product.usdPrice} U <span>(${product.price} 元)</span></div>
+                        <div class="quantity-selector">
+                            <button onclick="changeQuantity(this, -1)">-</button>
+                            <input type="number" value="${product.minQuantity}" min="${product.minQuantity}" onchange="updateQuantity(this)">
+                            <button onclick="changeQuantity(this, 1)">+</button>
+                        </div>
+                        <button class="buy-btn" onclick="openPaymentModal(${product.id})">立即购买</button>
+                    </div>
+                `;
+                
+                container.appendChild(productCard);
+            });
+        }
+
+        // 搜索产品
+        function searchProducts() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            if (searchTerm.trim() === '') {
+                renderProducts(products);
+                return;
+            }
+            
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) || 
+                product.desc.toLowerCase().includes(searchTerm)
+            );
+            
+            renderProducts(filteredProducts);
+        }
+
+        // 更改数量
+        function changeQuantity(button, delta) {
+            const input = button.parentNode.querySelector('input');
+            const min = parseInt(input.min);
+            let newValue = parseInt(input.value) + delta;
+            if (newValue < min) newValue = min;
+            input.value = newValue;
+        }
+
+        // 更新数量
+        function updateQuantity(input) {
+            const min = parseInt(input.min);
+            if (input.value < min) input.value = min;
+        }
+
+        // 打开支付模态框
+        function openPaymentModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            currentProduct = product;
+            const quantity = parseInt(document.querySelector(`.product-card:nth-child(${getProductIndex(productId) + 1}) input`).value);
+            currentQuantity = quantity;
+            
+            const totalPrice = (product.usdPrice * quantity).toFixed(2);
+            const totalYuan = (product.price * quantity).toFixed(2);
+            
+            document.getElementById('order-details').innerHTML = `
+                <p>产品: <strong>${product.name}</strong></p>
+                <p>数量: <strong>${quantity}</strong></p>
+                <p>单价: <strong>${product.usdPrice} U (${product.price} 元)</strong></p>
+                <p>总价: <strong style="color: var(--secondary-color);">${totalPrice} U (${totalYuan} 元)</strong></p>
+            `;
+            
+            document.getElementById('payment-modal').style.display = 'flex';
+        }
+
+        // 获取产品索引
+        function getProductIndex(productId) {
+            return products.findIndex(p => p.id === productId);
+        }
+
+        // 验证邮箱格式
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+    </script>
+</body>
+</html>
